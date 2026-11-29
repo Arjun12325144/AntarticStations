@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% load static %}{% block content %}
+{% extends 'base.html' %}{% load assets %}{% block content %}
 <div class="head reveal"><div><h1>Station overview</h1><p>Real weather from Open-Meteo and space weather from NOAA, combined with station systems telemetry.</p></div>
 <span class="badge online"><i></i>Live · <em id="stamp">now</em></span></div>
 <div class="kpis reveal"><div class="card kpi"><b>{{ people }}</b><span class="muted">people on the ice</span></div>
@@ -16,4 +16,4 @@
 <circle cx="120" cy="120" r="27.5" fill="none" stroke="rgba(143,220,255,.18)"/><circle cx="120" cy="120" r="55" fill="none" stroke="rgba(143,220,255,.18)"/><circle cx="120" cy="120" r="82.5" fill="none" stroke="rgba(143,220,255,.18)"/><circle cx="120" cy="120" r="110" fill="none" stroke="rgba(143,220,255,.28)"/>
 <path d="M120 10V230M10 120H230M42 42L198 198M198 42L42 198" stroke="rgba(143,220,255,.1)"/><text x="116" y="8">0°</text><text x="232" y="123">90°E</text><text x="112" y="238">180°</text><text x="-1" y="123">90°W</text>
 {% for s in stations %}<circle class="ring" cx="{{ s.px }}" cy="{{ s.py }}" r="4"/><circle class="pin {{ s.status }}" cx="{{ s.px }}" cy="{{ s.py }}" r="3.2"/><text x="{{ s.px }}" y="{{ s.py }}" dx="6" dy="-5" style="fill:#eef7ff;font-size:8px">{{ s.name }}</text>{% endfor %}</svg></div></div>
-{% endblock %}{% block scripts %}<script src="{% static 'js/live.js' %}"></script><script>startLive()</script>{% endblock %}
+{% endblock %}{% block scripts %}<script>{% inline 'js/live.js' %}</script><script>startLive()</script>{% endblock %}

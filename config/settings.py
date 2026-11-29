@@ -138,9 +138,13 @@ SECRET_KEY = os.environ.get('SECRET_KEY', SECRET_KEY)
 DEBUG = not ON_VERCEL
 ALLOWED_HOSTS = ['.vercel.app', 'localhost', '127.0.0.1']
 CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
-MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-STORAGES = {'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
-            'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'}}
+STATIC_ROOT = BASE_DIR / 'public' / 'static'   # Vercel's CDN serves public/ directly
+try:  # WhiteNoise is only needed on the server; local runs work without it
+    import whitenoise  # noqa
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+    STORAGES = {'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+                'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'}}
+except ImportError:
+    pass
 if ON_VERCEL:  # Vercel's disk is read-only except /tmp (and it is wiped between cold starts)
     DATABASES['default']['NAME'] = '/tmp/db.sqlite3'

@@ -4,6 +4,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>{% inline 'css/app.css' %}</style></head><body>
 <nav><a class="brand" href="{% url 'dashboard' %}">Polar Ops · Bharat Antarctica</a>
-{% if user.is_authenticated %}<a class="l" href="{% url 'dashboard' %}">Stations</a><a class="l" href="{% url 'supplies' %}">Supplies</a><a class="l" href="{% url 'people' %}">Personnel</a><a class="l" href="{% url 'incidents' %}">Incidents</a>
+{% if user.is_authenticated %}<a class="l" href="{% url 'dashboard' %}">{% if is_hq %}Stations{% else %}My station{% endif %}</a><a class="l" href="{% url 'supplies' %}">Supplies</a><a class="l" href="{% url 'people' %}">Personnel</a><a class="l" href="{% url 'incidents' %}">Incidents</a>
+<span class="badge online"><i></i><em>{{ role_label }} · {{ user.username }}</em></span>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost" style="padding:.35rem .8rem">Sign out</button></form>{% endif %}</nav>
 <main>{% for m in messages %}<div class="toast">{{ m }}</div>{% endfor %}{% block content %}{% endblock %}</main>{% block scripts %}{% endblock %}</body></html>

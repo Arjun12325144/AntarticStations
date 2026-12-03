@@ -1,4 +1,8 @@
 {% extends 'base.html' %}{% block title %}Sign in{% endblock %}{% block content %}
 <div class="card reveal" style="max-width:420px;margin:6vh auto"><h1 style="font-size:1.8rem;margin-bottom:.4rem">Sign in to Polar Ops</h1><p class="muted">Remote control for Maitri, Bharati and Dakshin Gangotri.</p>
 <form method="post">{% csrf_token %}{% if form.errors %}<p class="high">Username or password is incorrect.</p>{% endif %}
-<label>Username</label>{{ form.username }}<label>Password</label>{{ form.password }}<button class="btn" style="width:100%">Sign in</button></form></div>{% endblock %}
+<label>Username</label>{{ form.username }}<label>Password</label>{{ form.password }}<button class="btn" style="width:100%">Sign in</button></form>{% if demo_hints %}<div class="muted" style="margin:1.2rem 0 .5rem">Demo accounts (click to fill in):</div><div class="accounts">
+<button type="button" class="btn ghost" data-u="admin" data-p="admin123">Head Office<br><small>admin</small></button>
+<button type="button" class="btn ghost" data-u="maitri" data-p="Maitri@2026">Maitri<br><small>maitri</small></button>
+<button type="button" class="btn ghost" data-u="bharati" data-p="Bharati@2026">Bharati<br><small>bharati</small></button></div>
+<script>document.querySelectorAll('.accounts button').forEach(b=>b.onclick=()=>{document.getElementById('id_username').value=b.dataset.u;document.getElementById('id_password').value=b.dataset.p})</script>{% endif %}</div>{% endblock %}

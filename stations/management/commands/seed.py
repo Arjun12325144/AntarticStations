@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 from stations import simulator
-from stations.models import Person, Station, Telemetry, Supply, Incident, Command as Cmd
+from stations.models import Supply, SupplyRequest, Profile, Person, Station, Telemetry, Supply, Incident, Command as Cmd
 
 class Command(BaseCommand):
     def handle(self, *a, **k):
@@ -28,3 +28,8 @@ class Command(BaseCommand):
         Incident.objects.create(station_id=3, title='Satellite uplink dropping during katabatic winds', severity='medium')
         Incident.objects.create(station_id=2, title='Generator 2 vibration above threshold', severity='high')
         Cmd.objects.create(station_id=2, action='snapshot', issued_by='admin', note='Weekly sync')
+        for uname, pw, sname in [('maitri', 'Maitri@2026', 'Maitri'), ('bharati', 'Bharati@2026', 'Bharati')]:
+            u = User.objects.create_user(uname, password=pw)
+            Profile.objects.create(user=u, station=Station.objects.get(name=sname))
+        x = Supply.objects.filter(station__name='Bharati', item__startswith='Diesel').first()
+        SupplyRequest.objects.create(station=x.station, supply=x, quantity=20)

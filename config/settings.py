@@ -62,6 +62,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'stations.context.role',
             ],
         },
     },
@@ -148,3 +149,5 @@ except ImportError:
     pass
 if ON_VERCEL:  # Vercel's disk is read-only except /tmp (and it is wiped between cold starts)
     DATABASES['default']['NAME'] = '/tmp/db.sqlite3'
+
+DEMO_HINTS = os.environ.get('DEMO_HINTS', '1') == '1'   # shows the demo-account buttons on the login page; set DEMO_HINTS=0 in production

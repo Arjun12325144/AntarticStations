@@ -47,3 +47,5 @@ canvas{width:100%;height:230px}svg text{fill:var(--mut);font-size:7px}
 .search{max-width:320px;margin:0}.chips{display:flex;gap:.5rem;flex-wrap:wrap}.chip{cursor:pointer}.chip.on{background:linear-gradient(120deg,rgba(45,226,180,.25),rgba(122,108,255,.25));border-color:var(--aurora)}
 @media(max-width:800px){.two,.three{grid-template-columns:1fr}nav{flex-wrap:wrap;gap:.6rem}.metrics{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*,body::before{animation:none!important;transition:none!important}.bar div{width:var(--w)}}
+.accounts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.accounts button{padding:.5rem .3rem;font-size:.82rem;line-height:1.3}.accounts small{color:var(--mut);font-weight:400}
+.inl{display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap}.inl input{margin:0;width:90px}.inl label{display:block}.inl .btn{padding:.5rem .8rem}

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 class Station(models.Model):
@@ -31,7 +32,9 @@ class Supply(models.Model):
     quantity = models.PositiveIntegerField()
     unit = models.CharField(max_length=20)
     minimum = models.PositiveIntegerField()
-    class Meta: verbose_name_plural = 'supplies'
+    class Meta:
+        verbose_name_plural = 'supplies'
+        ordering = ['item']
     @property
     def low(self): return self.quantity <= self.minimum
     @property
@@ -69,3 +72,20 @@ class Person(models.Model):
     role = models.CharField(max_length=60)
     health = models.CharField(max_length=12, choices=HEALTH, default='fit')
     class Meta: ordering = ['station', 'name']
+
+class Profile(models.Model):
+    """Links a login to a station. Empty station = Head Office (sees every station)."""
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='profile')
+    station = models.ForeignKey(Station, null=True, blank=True, on_delete=models.SET_NULL, help_text='Leave empty for Head Office users')
+    def __str__(self): return f'{self.user} → {self.station or "Head Office"}'
+
+class SupplyRequest(models.Model):
+    """A station asks Head Office for more of an item; Head Office dispatches or rejects."""
+    STATUS = [('pending', 'Pending'), ('dispatched', 'Dispatched'), ('rejected', 'Rejected')]
+    station = models.ForeignKey(Station, on_delete=models.CASCADE, related_name='requests')
+    supply = models.ForeignKey(Supply, on_delete=models.CASCADE, related_name='requests')
+    quantity = models.PositiveIntegerField()
+    status = models.CharField(max_length=10, choices=STATUS, default='pending')
+    created = models.DateTimeField(auto_now_add=True)
+    decided_by = models.CharField(max_length=60, blank=True)
+    class Meta: ordering = ['-created']
